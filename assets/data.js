@@ -21,6 +21,19 @@
         Ilyenkor a bejegyzést a tömb elejére is tedd: a főoldali előnézet a tömb sorrendjét követi.
    ========================================================================= */
 const KESZLET = [
+  { id:"cube-attention-pro", mappa:"CubeAttentionPro", kepDb:13, marka:"Cube", model:"Cube Attention Pro", magassag:[178,185], felveve:"2026-12-01",
+    kategoria:"XC · Hardtail", szegmens:"xc", allapot:"Újszerű", ev:2026, meret:"L (20″)", kerekmeret:"29″", suly:"kb. 14,7 kg", ar:280000,
+    vaz:"Cube Aluminium Lite · kb. 14,7 kg", villa:"SR Suntour X1-32, 100 mm, kormányról zárható",
+    hajtas:"Shimano XT / Deore 1×12", fek:"Shimano MT200 / UR300 hidraulikus, 180/160",
+    kerek:"29″ Acid EX25, Shimano agyakkal · Schwalbe Smart Sam 2,25",
+    spec:"29″ alu XC hardtail · SR Suntour X1-32 100 mm, kormányról zárható · Shimano XT / Deore 1×12, hidraulikus tárcsafékkel.",
+    leiras:"A 2026-os Attention Pro ugyanarra az alumínium vázra épül, mint a Cube drágább Reaction Pro-ja, és ettől az évjárattól a hátsó váltója is ugyanaz az XT. Azoknak szól, akik lelkes hobbibringásként egyetlen, jó alapokra épülő bringát keresnek a hétvégi terepkörökre és a hétköznapokra. A sűrűn áttételezett, 12 sebességes Shimano hajtás a meredek emelkedőn is tartogat még egy könnyebb fokozatot, a kuplungos XT váltó pedig a rázós lejtőn is csendben tartja a láncot. A teleszkóp a kormányról zárható, így aszfalton és hosszú emelkedőn nem a rugózás viszi el az erődet, a 15 mm-es átütőtengely pedig merevebbé, pontosabbá teszi az irányítást. A váz dropperes nyeregcsőre is elő van készítve, a hétköznapokra pedig sárvédő, csomagtartó és kitámasztó is felszerelhető rá. A jégkék vázon nincs csík és nincs minta, az egyetlen dísz a Cube felirat. Az viszont prizmaként bontja a fényt: az egyik képen ezüstszürke, a másikon aranyban és rózsaszínben játszik, élőben pedig minden szögből más. A hideg kékhez a gumik barna oldalfala adja a meleg ellenpontot. Újszerű, karcmentes, igényes összképű példány. Rendkívül keveset gurult: a gumik bütykei élesek, rajtuk még a gyártásból visszamaradt gumiszálak is megvannak. Nálunk alaposan átvizsgálva, átfogó alapszerviz után, azonnal menetkész.",
+    reszletek:[
+      { cs:"Váz & felfüggesztés", t:[["Váz","Cube Aluminium Lite, 29″, dropperes nyeregcsőre előkészítve"],["Teleszkóp","SR Suntour X1-32, 100 mm, kormányról zárható, 15 mm átütőtengely"],["Nyeregcső","Cube Performance Post, 27,2 mm"],["Felszerelhetőség","Sárvédő, csomagtartó és kitámasztó"],["Súly","kb. 14,7 kg"]] },
+      { cs:"Hajtás", t:[["Hátsó váltó","Shimano XT M8100, 12 sebesség, kuplungos"],["Hajtómű","Acid MTB Pro, 32T"],["Kazetta","Shimano Deore M6100, 10–51T"],["Lánc","KMC X12"]] },
+      { cs:"Fék & kerék", t:[["Fék","Shimano MT200 / UR300 hidraulikus tárcsa"],["Tárcsák","180 / 160 mm"],["Felni","29″ Acid EX25, Shimano agyakkal"],["Gumi","Schwalbe Smart Sam 29×2,25, barna oldalfallal"]] },
+      { cs:"Vezérlés & komfort", t:[["Kormány","Cube Rise Trail Bar, 720 mm"],["Nyereg","Acid Venec Lite"],["Kerékméret","29″"],["Fényezés","Jégkék, színjátszó Cube felirattal"]] }
+    ] },
   { id:"orbea-terra-m30", mappa:"OrbeaTerra", kepDb:12, marka:"Orbea", model:"Orbea Terra M30 1X", magassag:[182,190], felveve:"2026-11-11",
     kategoria:"Gravel · Karbon", szegmens:"gravel", allapot:"Kiváló", ev:2020, meret:"L (59 cm)", kerekmeret:"28″", suly:"kb. 9,7 kg", ar:630000,
     vaz:"Orbea Terra OMP karbon · kb. 9,7 kg", villa:"Orbea Terra OMP karbon, 12 mm átütőtengely",
