@@ -21,6 +21,19 @@
         Ilyenkor a bejegyzést a tömb elejére is tedd: a főoldali előnézet a tömb sorrendjét követi.
    ========================================================================= */
 const KESZLET = [
+  { id:"ktm-legarda-race", mappa:"KTMLegardaRace", kepDb:11, marka:"KTM", model:"KTM Legarda Race", magassag:[175,185], felveve:"2026-12-01",
+    kategoria:"Cross · Trekking", szegmens:"cross", allapot:"Kiváló", ev:2018, meret:"L (56 cm)", kerekmeret:"28″", suly:"kb. 13 kg", ar:270000,
+    vaz:"Alumínium, változó falvastagságú csövekkel · kb. 13 kg", villa:"SR Suntour NCX-E Air, 63 mm, kormányról zárható",
+    hajtas:"Shimano Deore XT 3×10", fek:"Shimano Deore XT T8000 hidraulikus, 180/160",
+    kerek:"28″ Ambrosio Track Disc, Shimano Deore XT agyakkal · Schwalbe CX Comp 40-622",
+    spec:"28″ alu cross · levegős SR Suntour NCX-E 63 mm · Shimano Deore XT 3×10, XT hidraulikus tárcsafékkel.",
+    leiras:"A Legarda Race a KTM cross kerékpárjainak csúcsmodellje volt, és ez az alkatrészeken is látszik: a váltókaroktól a váltókon, a hajtóművön és a hidraulikus tárcsafékeken át az agyakig minden Shimano Deore XT. Neked szól, ha lelkes hobbibringásként egyetlen bringával járnál munkába, túrázni és a hétvégi földutakra, és az alkatrészekből nem engednél. A háromtányéros, 30 fokozatú hajtás sűrű áttételezésével sík aszfalton és meredek emelkedőn is megtalálod a saját tempódat. Aszfalton a kormányról lezárod a levegős teleszkópot, murván és macskakövön pedig a 63 mm-es rugóút veszi el a rázkódás élét. A vázra sárvédő és csomagtartó is felszerelhető, a kitámasztó pedig már rajta van, így a napi ingázástól a többnapos túráig bármire felkészíthető. A matt acélszürke és fekete vázhoz narancs felnicsíkok, narancs markolatok és narancs nyeregrészletek társulnak: sötét, elegáns bringa, pont annyi narancssal, amennyitől KTM. Nagyon szép, igényes összképű példány, a gyári gumik helyett új Schwalbe CX Comp párossal, nálunk alaposan átvizsgálva, átfogó alapszerviz után, azonnal menetkész.",
+    reszletek:[
+      { cs:"Váz & felfüggesztés", t:[["Váz","Alumínium, változó falvastagságú csövekkel, 28″"],["Teleszkóp","SR Suntour NCX-E Air, levegős, 63 mm, kormányról zárható"],["Nyeregcső","KTM Team, 27,2 mm"],["Felszerelhetőség","Sárvédő és csomagtartó, a kitámasztó már rajta van"],["Súly","kb. 13 kg"]] },
+      { cs:"Hajtás", t:[["Hátsó váltó","Shimano Deore XT T8000, 10 sebesség"],["Első váltó","Shimano Deore XT T8000, 3 sebesség"],["Hajtómű","Shimano Deore XT T8000, 48×36×26T"],["Kazetta","Shimano 10 sebességes, 11–36T"],["Lánc","10 sebességes"]] },
+      { cs:"Fék & kerék", t:[["Fék","Shimano Deore XT T8000 hidraulikus tárcsa"],["Tárcsák","180 / 160 mm"],["Felni","28″ Ambrosio Track Disc, Shimano Deore XT agyakkal"],["Gumi","Schwalbe CX Comp 40-622 (28×1,50), új"]] },
+      { cs:"Vezérlés & komfort", t:[["Kormány","KTM Team, 620 mm"],["Nyereg","KTM"],["Kerékméret","28″"],["Fényezés","Matt acélszürke és fekete, narancs részletekkel"]] }
+    ] },
   { id:"cube-attention-pro", mappa:"CubeAttentionPro", kepDb:13, marka:"Cube", model:"Cube Attention Pro", magassag:[178,185], felveve:"2026-12-01",
     kategoria:"XC · Hardtail", szegmens:"xc", allapot:"Újszerű", ev:2026, meret:"L (20″)", kerekmeret:"29″", suly:"kb. 14,7 kg", ar:280000,
     vaz:"Cube Aluminium Lite · kb. 14,7 kg", villa:"SR Suntour X1-32, 100 mm, kormányról zárható",
