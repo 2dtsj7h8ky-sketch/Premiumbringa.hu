@@ -19,6 +19,10 @@
    elore (opcionális, YYYY-MM-DD): előre sorolás napja (pl. árcsökkentés után). A "Legfrissebb"
         rendezésnél ez számít a felvétel helyett, de "Friss" jelvényt és "Frissítve" dátumot nem ad.
         Ilyenkor a bejegyzést a tömb elejére is tedd: a főoldali előnézet a tömb sorrendjét követi.
+   hatra (opcionális, YYYY-MM-DD): hátrébb sorolás, ha egy új darab ne az élre kerüljön. A "Legfrissebb"
+        rendezésben úgy áll, mintha ezen a napon került volna fel; a "Friss" jelvényt és a "Frissítve"
+        dátumot továbbra is a `felveve` adja. A bejegyzést a tömbben is ugyanoda tedd, ahová a dátum
+        sorolja: a főoldali előnézet (első 6) a tömb sorrendjét követi.
    ========================================================================= */
 const KESZLET = [
   { id:"ktm-legarda-race", mappa:"KTMLegardaRace", kepDb:11, marka:"KTM", model:"KTM Legarda Race", magassag:[175,185], felveve:"2026-12-01",
@@ -111,6 +115,19 @@ const KESZLET = [
       { cs:"Hajtás", t:[["Hajtómű","Shimano Deore XT M8100, 34T"],["Hátsó váltó","Shimano Deore XT Shadow+, 12 sebesség"],["Fogaskoszorú","Shimano Deore M6100, 10–51T"],["Lánc","Shimano Deore M6100"]] },
       { cs:"Fék & kerék", t:[["Fékek","Shimano Deore M6100 hidraulikus, 180/160"],["Kerékszett","29″ Shimano WH-MT501"],["Gumik","Schwalbe Racing Ray / Racing Ralph, Addix"]] },
       { cs:"Vezérlés & komfort", t:[["Kormány","KTM Team Flat Top, 740 mm"],["Nyereg","KTM Comp MTB Sport"]] }
+    ] },
+  { id:"cube-aim-pro", mappa:"CubeAimProHPA", kepDb:11, marka:"Cube", model:"Cube Aim Pro", magassag:[160,172], felveve:"2026-12-09", hatra:"2026-11-09",
+    kategoria:"XC · Hardtail", szegmens:"xc", allapot:"Kiváló", ev:2019, meret:"S (16″)", kerekmeret:"27,5″", suly:"kb. 14,4 kg", ar:160000,
+    vaz:"HPA alumínium, belső kábelvezetéssel · kb. 14,4 kg", villa:"SR Suntour XCT, acélrugós, 100 mm",
+    hajtas:"Shimano Acera / Tourney 3×8", fek:"Tektro HD-M275 hidraulikus, 160/160",
+    kerek:"27,5″ Alexrims · Schwalbe Smart Sam 2,10",
+    spec:"27,5″ alu XC hardtail · SR Suntour XCT 100 mm · Shimano Acera / Tourney 3×8, hidraulikus tárcsafékkel.",
+    leiras:"Az első komoly bringájára mindenki emlékszik. A Cube több mint húsz éve az Aimet kínálja erre a szerepre. A Pro az a változata, amelyiken mechanikus helyett már hidraulikus tárcsafék van: kisebb kézerő kell hozzá, és finomabban adagolható. Neked szól, ha most keresed az első rendes hegyikerékpárodat, és ugyanazzal mennél reggel iskolába vagy munkába, mint hétvégén a földútra. A kisebb vázakhoz a gyár 27,5 colos kereket ad, hogy a bringa az alacsonyabb termetűeknek is arányos legyen. A hétköznapokra csomagtartó és kitámasztó is felszerelhető rá. A matt fekete vázon a nagy Cube felirat szürke, a neonsárga pedig ferde betétekben tér vissza az alsócső végén, a láncvillán, a felniken és a kormányon. Cube név, hidraulikus fék, 24 sebesség: az első komoly bringa, baráti áron. Nagyon szép, gyári állapotú, igényes összképű példány, nálunk alaposan átvizsgálva, átfogó alapszerviz után, azonnal menetkész.",
+    reszletek:[
+      { cs:"Váz & felfüggesztés", t:[["Váz","HPA alumínium, belső kábelvezetéssel, 27,5″"],["Teleszkóp","SR Suntour XCT, acélrugós, 100 mm, állítható előfeszítéssel"],["Nyeregcső","Cube Performance Post, 27,2 mm"],["Felszerelhetőség","Csomagtartó és kitámasztó"],["Súly","kb. 14,4 kg"]] },
+      { cs:"Hajtás", t:[["Hátsó váltó","Shimano Acera M360, 8 sebesség"],["Első váltó","Shimano Tourney TY700, 3 sebesség"],["Hajtómű","Shimano Tourney TY501, 42×34×24T"],["Kazetta","Shimano HG200, 12–32T"],["Lánc","KMC Z7"]] },
+      { cs:"Fék & kerék", t:[["Fék","Tektro HD-M275 hidraulikus tárcsa"],["Tárcsák","160 / 160 mm"],["Felni","27,5″ Alexrims"],["Gumi","Schwalbe Smart Sam 27,5×2,10"]] },
+      { cs:"Vezérlés & komfort", t:[["Kormány","Cube Rise Trail Bar, 660 mm"],["Nyereg","Cube Active 1.1"],["Kerékméret","27,5″"],["Fényezés","Matt fekete, szürke Cube felirattal és neonsárga részletekkel"]] }
     ] },
   { id:"specialized-rockhopper-pro", mappa:"SpecializedRockhopperPro", kepDb:10, marka:"Specialized", model:"Specialized Rockhopper Pro", magassag:[182,192], felveve:"2026-11-08",
     kategoria:"XC · Hardtail", szegmens:"xc", allapot:"Újszerű", ev:2018, meret:"XL", kerekmeret:"29″", ar:240000,

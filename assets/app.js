@@ -63,8 +63,11 @@
   const FRESH_MS = 14 * 864e5;
   const isFriss = b => !isEladva(b) && !!b.felveve && maxFelve > 0 && (maxFelve - felveTime(b)) <= FRESH_MS;
   /* Sorrend-kulcs a "Legfrissebb" rendezéshez: a felvétel napja, vagy ha van, az `elore` dátum
-     (előre sorolás, pl. árcsökkentés után). "Friss" jelvényt és "Frissítve" dátumot nem ad. */
-  const rendTime = b => Math.max(felveTime(b), (b.elore ? new Date(b.elore).getTime() : 0) || 0);
+     (előre sorolás, pl. árcsökkentés után). A `hatra` dátum hátrébb sorol: a darab a listában úgy áll,
+     mintha azon a napon került volna fel. Egyik sem érinti a "Friss" jelvényt és a "Frissítve" dátumot,
+     azokat mindig a `felveve` adja. */
+  const napTime = d => (d ? new Date(d).getTime() : 0) || 0;
+  const rendTime = b => Math.max(napTime(b.hatra) || felveTime(b), napTime(b.elore));
 
   /* ---- termékkártya (showroom + készlet) ---- */
   function bikeCard(b){
