@@ -25,6 +25,19 @@
         sorolja: a főoldali előnézet (első 6) a tömb sorrendjét követi.
    ========================================================================= */
 const KESZLET = [
+  { id:"conway-grv-9-0", mappa:"ConwayGRV9.0", kepDb:12, marka:"Conway", model:"Conway GRV 9.0", magassag:[178,189], felveve:"2026-12-10",
+    kategoria:"Gravel · Karbon", szegmens:"gravel", allapot:"Kiváló", ev:2024, meret:"L", kerekmeret:"28″", suly:"kb. 9,6 kg", ar:550000,
+    vaz:"Karbon, integrált nyeregcsőbilinccsel · kb. 9,6 kg", villa:"Karbon, 12 mm átütőtengely, csomagrögzítő pontokkal",
+    hajtas:"Shimano GRX 1×11", fek:"Shimano GRX BR-RX400 hidraulikus, 160/160",
+    kerek:"28″ RODI Blackjack Ready GR, Shimano RS470 agyakkal · Schwalbe G-One Allround 40",
+    spec:"28″ karbon gravel, karbon villával · Shimano GRX 1×11 · hidraulikus GRX tárcsafék, kb. 9,6 kg.",
+    leiras:"Ha megkérdezik, milyen bringa ez, kétszer kell majd elmondanod. A Conway itthon ritka név, pedig a több mint 125 éves német Hartje cég saját márkája. A GRV 9.0 ugyanarra a karbon vázra épül, mint a drágább GRV 10.0, csak elöl egyetlen lánctányérral: egy váltókar, tizenegy fokozat, nulla fejtörés. Neked szól, ha az aszfaltról a murvára kanyarodva sem vennél vissza a tempóból. Az egész kb. 9,6 kiló, a villára pedig csomag is felfér, ha a hétvégi körből hétvégi túra lenne. Hogy a váza könnyű és strapabíró, az irányítása pedig fürge, azt nem mi mondjuk, hanem a német TOUR magazin 2024-es tesztje. A váz vonalait a Conway az országúti versenykerékpárjáról vette, a nyeregcsőbilincs is a vázba simul: ettől igazán sportos karakterű a megjelenése. A homokszínű vázon és a barna oldalfalú gumikon a por nem kosz, hanem álca. Karbon váz, GRX hajtás, 9,6 kiló: különleges gravel, amiről kérdezni fognak, elérhetőbb áron. Szép, igényes összképű példány, a fejcsövön védőfóliával. A hajtókaron és a fékváltókarokon a használat nyomai látszanak, a fotókon látható mértékben. Nálunk alaposan átvizsgálva, átfogó alapszerviz után, azonnal menetkész.",
+    reszletek:[
+      { cs:"Váz & villa", t:[["Váz","Karbon, 28″, integrált nyeregcsőbilinccsel"],["Villa","Karbon, 12 mm átütőtengely, csomagrögzítő pontokkal"],["Nyeregcső","Easton EA50, 27,2 mm"],["Súly","kb. 9,6 kg"]] },
+      { cs:"Hajtás", t:[["Hátsó váltó","Shimano GRX RD-RX812, 11 sebesség"],["Hajtómű","Shimano GRX FC-RX600, 40T, egytányéros"],["Kazetta","Shimano 11 sebességes, 11–42T"]] },
+      { cs:"Fék & kerék", t:[["Fék","Shimano GRX hidraulikus tárcsa, ST-RX600 / BR-RX400"],["Tárcsák","160 / 160 mm"],["Felni","28″ RODI Blackjack Ready GR, Shimano RS470 agyakkal"],["Gumi","Schwalbe G-One Allround, 40-622 (28×1,50), barna oldalfallal, belső nélkül is szerelhető"]] },
+      { cs:"Vezérlés & komfort", t:[["Kormány","Easton EA50 AX"],["Nyereg","Fizik Terra Argo X5"],["Kerékméret","28″"],["Fényezés","Homoksárga, fekete részletekkel"]] }
+    ] },
   { id:"ktm-legarda-race", mappa:"KTMLegardaRace", kepDb:11, marka:"KTM", model:"KTM Legarda Race", magassag:[175,185], felveve:"2026-12-01",
     kategoria:"Cross · Trekking", szegmens:"cross", allapot:"Kiváló", ev:2018, meret:"L (56 cm)", kerekmeret:"28″", suly:"kb. 13 kg", ar:270000,
     vaz:"Alumínium, változó falvastagságú csövekkel · kb. 13 kg", villa:"SR Suntour NCX-E Air, 63 mm, kormányról zárható",
