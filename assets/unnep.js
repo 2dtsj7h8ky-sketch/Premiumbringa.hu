@@ -418,7 +418,6 @@
             <li><b>−${pct}%</b><span>a meghirdetett árból, ${KORE}</span></li>
             <li><b>Meddig</b><span>${esc(SZ.idoszak || "")}, magyar idő szerint</span></li>
             <li><b>Utána</b><span>${esc(SZ.utana || "")} újra a korábbi árak érvényesek</span></li>
-            <li><b>Változatlan</b><span>a számla, a 30 nap garancia és minden jog, ami vásárlóként megillet</span></li>
           </ul>
         </div>
       </div>`;
@@ -462,7 +461,6 @@
           <li><b>−${pct}%</b><span>a meghirdetett árból</span></li>
           <li><b>${esc(SZ.eddig || "")}</b><span>magyar idő szerint</span></li>
           <li><b>A készlet erejéig</b><span>ami elkelt, arra megszűnik</span></li>
-          <li><b>Jogaid változatlanok</b><span>számla, garancia, elállás</span></li>
         </ul>
         <details class="un-felt-d"><summary><span>Az akció részletes feltételei</span></summary>${FELTETELEK()}</details>`;
       show.insertBefore(d, show.firstChild);

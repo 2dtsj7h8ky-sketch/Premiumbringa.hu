@@ -163,7 +163,7 @@
 /* ---------- készlet: feltételek ---------- */
 .un-felt{position:relative;background:#fff;border:1px solid var(--line-l);border-radius:18px;margin-bottom:18px;overflow:hidden;box-shadow:0 24px 54px -38px rgba(30,32,36,.34);scroll-margin-top:calc(var(--nav-h) + 16px)}
 .un-felt::before{content:"";display:block;height:12.6px;background:var(--un-szegely) repeat-x center top/14px 12.6px}
-.un-felt-t{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.un-felt-t{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
 .un-felt-t li{padding:18px 22px 17px;border-left:1px solid var(--line-l);display:flex;flex-direction:column;gap:6px}
 .un-felt-t li:first-child{border-left:0}
 .un-felt-t b{font-family:var(--disp);font-weight:800;font-stretch:108%;text-transform:uppercase;font-size:1rem;letter-spacing:-.01em;line-height:1.12;color:var(--ink)}
@@ -218,8 +218,9 @@
   .un-tabla{top:-20px;right:auto;left:50%;margin-left:-20px;width:230px}
   .un-h-art .un-bringa{left:-10px}
   .un-felt-t{grid-template-columns:1fr 1fr}
-  .un-felt-t li:nth-child(odd){border-left:0}
-  .un-felt-t li:nth-child(n+3){border-top:1px solid var(--line-l)}
+  .un-felt-t li:first-child{grid-column:1/-1;flex-direction:row;align-items:baseline;gap:12px}
+  .un-felt-t li:nth-child(2){border-left:0}
+  .un-felt-t li:nth-child(n+2){border-top:1px solid var(--line-l)}
 }
 @media(max-width:640px){
   .un-sz-l{gap:4px 14px;padding:8px 40px 8px 0;justify-content:flex-start;font-size:.6rem}
