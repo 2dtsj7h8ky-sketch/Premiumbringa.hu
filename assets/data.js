@@ -24,6 +24,32 @@
         dátumot továbbra is a `felveve` adja. A bejegyzést a tömbben is ugyanoda tedd, ahová a dátum
         sorolja: a főoldali előnézet (első 6) a tömb sorrendjét követi.
    ========================================================================= */
+
+/* =========================================================================
+   IDŐKORLÁTOS AKCIÓ az egész készletre (jelenleg: ünnepi árak, 2026. december).
+   Az oldal a `kezdet` pillanatában magától átvált (áthúzott korábbi ár + akciós ár,
+   visszaszámláló, ünnepi megjelenés), a `veg` pillanatában pedig magától visszaáll.
+   Kézi teendő egyik időpontban sincs.
+
+   - szazalek: ennyi a kedvezmény a kerékpár meghirdetett árából (`ar`).
+     Az `ar` mezőt az akció alatt NE írd át: az marad a korábbi (áthúzott) ár,
+     az akciós árat az oldal számolja belőle.
+   - Akciós minden készleten lévő kerékpár, amelyet az akció kezdete ELŐTT vettünk fel (`felveve`).
+     Az akció alatt felvett új kerékpár alapból teljes áron szerepel. Ha arra is járjon
+     a kedvezmény, a bejegyzésébe: `akcio:true`. Kerékpár kivétele az akcióból: `akcio:false`.
+   - Eladott (`eladva`) kerékpárra az akció megszűnik.
+   - Előnézet az indulás előtt: bármelyik oldal címe után `?elonezet=unnep` (kilépés: `?elonezet=ki`).
+   - Az akció lezárása határidő előtt: töröld vagy írd át a `veg` időpontot. Kikapcsolás: `szazalek: 0`.
+   ========================================================================= */
+const AKCIO = {
+  nev: "Ünnepi ár",
+  szazalek: 10,
+  kezdet: "2026-12-12T00:00:00+01:00",   // magyar idő szerint december 12. 00:00
+  veg:    "2027-01-01T00:00:00+01:00",   // eddig a pillanatig él, vagyis 2026. december 31. 23:59-ig
+  /* ugyanez kiírva, a szövegekhez (a fenti két időponttal együtt módosítsd) */
+  szoveg: { idoszak: "2026. december 12-től december 31. 23:59-ig", eddig: "december 31. 23:59-ig", rovid: "december 31-ig", utana: "Január 1-jétől" }
+};
+
 const KESZLET = [
   { id:"conway-grv-9-0", mappa:"ConwayGRV9.0", kepDb:12, marka:"Conway", model:"Conway GRV 9.0", magassag:[178,189], felveve:"2026-12-10",
     kategoria:"Gravel · Karbon", szegmens:"gravel", allapot:"Kiváló", ev:2024, meret:"L", kerekmeret:"28″", suly:"kb. 9,6 kg", ar:550000,

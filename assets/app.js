@@ -41,11 +41,28 @@
   const isAkcio = b => b.ar && b.regiAr && Number(b.regiAr) > Number(b.ar);
   /* Mérés (Vercel Web Analytics, süti nélkül): egyedi események a tényleges érdeklődéshez */
   const track = (nev, adat) => { try{ if(typeof window.va === "function") window.va("event", { name: nev, data: adat || {} }); }catch(_){} };
-  const arSzoveg = b => (b.ar && Number(b.ar) > 0)
-    ? `${isAkcio(b) ? `<s class="ar-old">${huFt(b.regiAr)}</s> ` : ""}${huFt(b.ar)} <small>Ft</small>`
-    : `<small class="ar-soon">Ár: érdeklődj</small>`;
+  /* Ár-kiírás. Időkorlátos akció alatt (lásd lejjebb: akcioAr) az áthúzott korábbi ár és az akciós ár
+     jelenik meg; a díszes változatot az unnep.js adja (window.PBUnnep), nélküle egyszerű szöveg marad.
+     `hely`: "kartya" (alap) | "kiemelt" | "termek". */
+  const arSzoveg = (b, hely) => {
+    if(!(b.ar && Number(b.ar) > 0)) return `<small class="ar-soon">Ár: érdeklődj</small>`;
+    const a = akcioAr(b);
+    if(a){
+      const u = window.PBUnnep;
+      return (u && u.ar) ? u.ar(b, a, hely || "kartya")
+        : `<s class="ar-old">${huFt(b.ar)}</s> ${huFt(a)} <small>Ft</small>`;
+    }
+    return `${isAkcio(b) ? `<s class="ar-old">${huFt(b.regiAr)}</s> ` : ""}${huFt(b.ar)} <small>Ft</small>`;
+  };
   const condBadge = b => b.allapot ? `<span class="${condClass(b.allapot)}">${esc(b.allapot)}</span>` : "";
-  const akcioBadge = b => isAkcio(b) ? '<span class="akcio">Akció</span>' : "";
+  const akcioBadge = (b, hely) => {
+    const pl = hely === "termek" ? " pakcio" : "";
+    if(akcioAr(b)){
+      const u = window.PBUnnep;
+      return (u && u.jelveny) ? u.jelveny(hely || "kartya") : `<span class="akcio${pl}">−${akSzaz}%</span>`;
+    }
+    return isAkcio(b) ? `<span class="akcio${pl}">Akció</span>` : "";
+  };
   const $ = (sel, root=document) => root.querySelector(sel);
   const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
   const param = key => new URLSearchParams(location.search).get(key);
@@ -68,6 +85,65 @@
      azokat mindig a `felveve` adja. */
   const napTime = d => (d ? new Date(d).getTime() : 0) || 0;
   const rendTime = b => Math.max(napTime(b.hatra) || felveTime(b), napTime(b.elore));
+
+  /* ---- Időkorlátos, meghirdetett akció (data.js: AKCIO) ----
+     Az akció a `kezdet` és a `veg` pillanata között él; előtte és utána az oldal a normál árakat mutatja,
+     kézi beavatkozás nélkül. Akciós árat az a készleten lévő kerékpár kap, amelyet már az akció kezdete
+     előtt meghirdettünk (felveve < kezdet); kerékpáronként felülírható: `akcio:true` / `akcio:false`.
+     A kedvezmény alapja és az áthúzott "korábbi ár" mindig a kerékpár `ar` mezője. */
+  const AK = (typeof AKCIO !== "undefined" && AKCIO && Number(AKCIO.szazalek) > 0) ? AKCIO : null;
+  const akKezd = AK ? Date.parse(AK.kezdet) : NaN;
+  const akVeg = AK ? Date.parse(AK.veg) : NaN;
+  const akSzaz = AK ? Number(AK.szazalek) : 0;
+  /* Idő-eltolás előnézethez és teszthez (a böngészőfül munkamenetében megmarad):
+     - ?elonezet=unnep : az akció kezdete ELŐTT megmutatja az induló állapotot; az indulás után hatástalan.
+                         Kikapcsolás: ?elonezet=ki
+     - ?most=<ISO időpont> : csak helyi gépen (localhost), tetszőleges időpont kipróbálásához; ?most=ki törli. */
+  const ido = (() => {
+    const get = k => { try{ return window.sessionStorage.getItem(k); }catch(_){ return null; } };
+    const set = (k, v) => { try{ v == null ? window.sessionStorage.removeItem(k) : window.sessionStorage.setItem(k, v); }catch(_){} };
+    const helyi = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+    const qElo = param("elonezet"), qMost = param("most");
+    if(qElo === "ki"){ set("pb-elonezet", null); set("pb-most", null); set("pb-most-d", null); }
+    else if(qElo === "unnep") set("pb-elonezet", "1");
+    /* a teszt-időpont az első megadáskor rögzül, utána az óra tovább jár (újratöltés után is) */
+    if(helyi && qMost){
+      if(qMost === "ki"){ set("pb-most", null); set("pb-most-d", null); }
+      else if(qMost !== get("pb-most") && !isNaN(Date.parse(qMost))){ set("pb-most", qMost); set("pb-most-d", String(Date.parse(qMost) - Date.now())); }
+    }
+    const fix = helyi && get("pb-most") ? Number(get("pb-most-d")) : NaN;
+    if(!isNaN(fix)) return { d: fix, elonezet: false, teszt: true };
+    if(AK && get("pb-elonezet") === "1" && Date.now() < akKezd) return { d: akKezd - Date.now() + 1000, elonezet: true, teszt: false };
+    return { d: 0, elonezet: false, teszt: false };
+  })();
+  const most = () => Date.now() + ido.d;
+  const elAkcio = () => !!AK && most() >= akKezd && most() < akVeg;
+  const AKTIV = elAkcio();
+  const akcioAr = b => {
+    if(!AKTIV || isEladva(b) || !(Number(b.ar) > 0) || b.akcio === false) return 0;
+    if(b.akcio !== true && !(felveTime(b) < akKezd)) return 0;
+    return Math.round(Number(b.ar) * (100 - akSzaz) / 100);
+  };
+  /* tényleges (fizetendő) ár: akció alatt az akciós, különben a meghirdetett */
+  const ervAr = b => akcioAr(b) || Number(b.ar) || 0;
+  /* Az akció indulásának és végének pillanatában a nyitva hagyott oldal újratölt, hogy a kiírt ár
+     mindig az érvényes legyen (elalvó fül, visszalépés a böngészőben is). */
+  if(AK && !isNaN(akKezd) && !isNaN(akVeg)){
+    const valtas = () => { if(elAkcio() !== AKTIV) location.reload(); };
+    const ig = (AKTIV ? akVeg : akKezd) - most();
+    if(ig > 0 && ig < 2e9) setTimeout(valtas, ig + 400);
+    document.addEventListener("visibilitychange", () => { if(!document.hidden) valtas(); });
+    window.addEventListener("pageshow", e => { if(e.persisted) valtas(); });
+  }
+  /* amit az ünnepi réteg (unnep.js) lát a közös logikából */
+  window.PB = {
+    huFt, esc, track,
+    akcio: AK ? {
+      aktiv: AKTIV, elonezet: ido.elonezet, teszt: ido.teszt, nev: AK.nev || "Akció",
+      kezdet: akKezd, veg: akVeg, szazalek: akSzaz, szoveg: AK.szoveg || {}, most, ar: akcioAr,
+      db: data.filter(b => akcioAr(b) > 0).length, keszlet: data.filter(b => !isEladva(b)).length
+    } : null
+  };
 
   /* ---- termékkártya (showroom + készlet) ---- */
   function bikeCard(b){
@@ -156,12 +232,12 @@
     const catline = [b.kategoria, b.ev, b.meret].filter(Boolean).join(" · ");
     host.innerHTML = `
     <a class="feature" href="bringa.html?id=${encodeURIComponent(b.id)}">
-      <div class="ph">${media}<span class="tag">★ Kiemelt darab</span>${akcioBadge(b)}${condBadge(b)}</div>
+      <div class="ph">${media}<span class="tag">★ Kiemelt darab</span>${akcioBadge(b, "kiemelt")}${condBadge(b)}</div>
       <div class="bd">
         <div class="cat">${esc(catline)}</div>
         <h3>${esc(b.model)}</h3>
         <div class="spec">${esc(b.spec || b.kategoria)}</div>
-        <div class="foot"><span class="price">${arSzoveg(b)}</span><span class="btn btn-1">Részletek →</span></div>
+        <div class="foot"><span class="price">${arSzoveg(b, "kiemelt")}</span><span class="btn btn-1">Részletek →</span></div>
       </div>
     </a>`;
   }
@@ -191,7 +267,8 @@
     let aktivMeret = "mind";
     /* „Akciós" kapcsoló: a kategóriától független, linkelhető is (keszlet.html?akcio=1) */
     let csakAkcio = param("akcio") === "1";
-    const akcios = b => isAkcio(b) && !isEladva(b);
+    /* időkorlátos akció alatt az akciós áron kínált darabok számítanak akciósnak */
+    const akcios = b => AKTIV ? akcioAr(b) > 0 : (isAkcio(b) && !isEladva(b));
 
     function renderSeg(){
       const keszleten = new Set(data.map(b => b.szegmens));
@@ -200,8 +277,10 @@
         .map(s => `<button class="chip seg${s.fo?" fo":""}${s.kulcs===aktivSzeg?" on":""}" type="button" data-v="${s.kulcs}" aria-pressed="${s.kulcs===aktivSzeg}">${esc(s.nev)}</button>`)
         .join("");
       const nAkcio = data.filter(akcios).length;
-      if(!nAkcio) csakAkcio = false;
-      else segBox.innerHTML += `<button class="chip seg sale${csakAkcio?" on":""}" type="button" data-akcio="1" aria-pressed="${csakAkcio}">Akciós <b>${nAkcio}</b></button>`;
+      /* ha a teljes elérhető készlet akciós, a kapcsolónak nincs mit szűrnie: nem jelenik meg */
+      const mindAkcios = AKTIV && nAkcio === data.filter(b => !isEladva(b)).length;
+      if(!nAkcio || mindAkcios) csakAkcio = false;
+      else segBox.innerHTML += `<button class="chip seg sale${csakAkcio?" on":""}" type="button" data-akcio="1" aria-pressed="${csakAkcio}">${AKTIV ? esc(AK.nev || "Akciós") : "Akciós"} <b>${nAkcio}</b></button>`;
     }
     function renderCond(){
       if(!condBox) return;
@@ -227,8 +306,8 @@
       }
       const sort = sortSel ? sortSel.value : "friss";
       if(sort === "friss") list.sort((a,b)=>rendTime(b)-rendTime(a));
-      else if(sort === "ar-asc") list.sort((a,b)=>a.ar-b.ar);
-      else if(sort === "ar-desc") list.sort((a,b)=>b.ar-a.ar);
+      else if(sort === "ar-asc") list.sort((a,b)=>ervAr(a)-ervAr(b));
+      else if(sort === "ar-desc") list.sort((a,b)=>ervAr(b)-ervAr(a));
       else if(sort === "ev-desc") list.sort((a,b)=>b.ev-a.ev);
       /* az eladott darabok mindig a lista végére (stabil rendezés) */
       list.sort((a,b) => (isEladva(a)?1:0) - (isEladva(b)?1:0));
@@ -276,7 +355,7 @@
       return;
     }
     document.title = `${b.model} · Premium Bringa`;
-    track("bringa_megnyitva", { bringa: b.id, kategoria: b.szegmens || "", ar: Number(b.ar) || 0, eladva: isEladva(b) ? 1 : 0 });
+    track("bringa_megnyitva", { bringa: b.id, kategoria: b.szegmens || "", ar: ervAr(b), eladva: isEladva(b) ? 1 : 0 });
     host.addEventListener("click", e => {
       const a = e.target.closest("a"); if(!a) return;
       const h = a.getAttribute("href") || "";
@@ -329,7 +408,7 @@
       <nav class="crumb" aria-label="Útvonal"><a href="index.html">Főoldal</a> <span>/</span> <a href="keszlet.html">Készlet</a> <span>/</span> <b>${esc(b.model)}</b></nav>
       <div class="product">
         <div class="pgallery">
-          <div class="pmain${isEladva(b) ? " sold" : ""}">${galMain}${b.allapot ? `<span class="${condClass(b.allapot)} pcond">${esc(b.allapot)}</span>` : ""}${isEladva(b) ? '<span class="soldstamp psold-stamp">Eladva</span>' : (isAkcio(b) ? '<span class="akcio pakcio">Akció</span>' : "")}</div>
+          <div class="pmain${isEladva(b) ? " sold" : ""}">${galMain}${b.allapot ? `<span class="${condClass(b.allapot)} pcond">${esc(b.allapot)}</span>` : ""}${isEladva(b) ? '<span class="soldstamp psold-stamp">Eladva</span>' : akcioBadge(b, "termek")}</div>
           <div class="pthumbs" id="pthumbs">${thumbs}</div>
           <p class="preal"><span class="pr-dot"></span><span>A fotók a <b>tényleges</b> kerékpárt mutatják, és hűen tükrözik annak állapotát; az esetleges esztétikai hibákról szívesen küldünk közelebbi képet is.</span></p>
           ${isEladva(b) ? '<p class="pnote">Ez a darab elkelt. A <a href="keszlet.html">készletben</a> megnézheted az elérhető kerékpárokat.</p>' : '<p class="pnote">Amíg megjelenik, elérhető. További információért az <a href="kapcsolat.html">elérhetőségnél</a> nyugodtan érdeklődj.</p>'}
@@ -337,7 +416,7 @@
         <div class="pinfo">
           <span class="kick">${esc(b.kategoria)}</span>
           <h1>${esc(b.model)}</h1>
-          <div class="pprice">${arSzoveg(b)}</div>
+          <div class="pprice">${arSzoveg(b, "termek")}</div>
           ${keySpecs}
           <p class="plead">${b.leiras ? esc(b.leiras) : "A részletes leírás hamarosan, a hirdetés adatai alapján."}</p>
           ${b.megjegyzes ? `<div class="pdisc"><span class="pdisc-ic" aria-hidden="true"></span><p><b>Fontos.</b> ${esc(b.megjegyzes)}</p></div>` : ""}
