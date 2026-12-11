@@ -44,7 +44,7 @@
 const AKCIO = {
   nev: "Ünnepi ár",
   szazalek: 10,
-  kezdet: "2026-12-12T00:00:00+01:00",   // magyar idő szerint december 12. 00:00
+  kezdet: "2026-12-11T21:58:00+01:00",   // a meghirdetett kezdet december 12. 00:00; a tulajdonos kérésére az oldalon már előző este óta él, a kiírt időszak változatlan
   veg:    "2027-01-01T00:00:00+01:00",   // eddig a pillanatig él, vagyis 2026. december 31. 23:59-ig
   /* ugyanez kiírva, a szövegekhez (a fenti két időponttal együtt módosítsd) */
   szoveg: { idoszak: "2026. december 12-től december 31. 23:59-ig", eddig: "december 31. 23:59-ig", rovid: "december 31-ig", utana: "Január 1-jétől" }
