@@ -207,7 +207,7 @@ const KESZLET = [
       { cs:"Fék & kerék", t:[["Fék","Magura MT Thirty hidraulikus tárcsa, négydugattyús"],["Tárcsák","203 / 180 mm"],["Felni","29″ Cube EX30"],["Gumi","Schwalbe Magic Mary elöl, Big Betty hátul, 2,4"]] },
       { cs:"Vezérlés & komfort", t:[["Kormány","Cube Rise Trail Bar, 760 mm"],["Nyereg","Acid Venec Lite"],["Kerékméret","29″"],["Fényezés","Arany-lime és fekete"]] }
     ] },
-  { id:"cube-reaction-c62-pro", mappa:"CubeReactionC62Pro", kepDb:12, marka:"Cube", model:"Cube Reaction C:62 Pro", magassag:[178,190], felveve:"2026-11-08", kiemelt:true,
+  { id:"cube-reaction-c62-pro", mappa:"CubeReactionC62Pro", kepDb:12, marka:"Cube", model:"Cube Reaction C:62 Pro", magassag:[178,190], felveve:"2026-11-08", eladva:"2026-12-13", kiemelt:true,
     kategoria:"XC · Hardtail · Karbon", szegmens:"xc", allapot:"Újszerű", ev:2022, meret:"L (19″)", kerekmeret:"29″", suly:"kb. 11,5 kg", ar:420000,
     vaz:"Cube C:62 karbon · kb. 11,5 kg", villa:"RockShox Judy Gold RL Air, 100 mm, kormányról zárható",
     hajtas:"Shimano XT 1×12", fek:"Shimano XT hidraulikus, 180/160",
