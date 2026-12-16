@@ -52,7 +52,7 @@ const AKCIO = {
 
 const KESZLET = [
   { id:"cannondale-topstone-carbon-5", mappa:"CannondaleTopstone5", kepDb:12, marka:"Cannondale", model:"Cannondale Topstone Carbon 5", magassag:[170,185], felveve:"2026-12-16",
-    kategoria:"Gravel · Karbon", szegmens:"gravel", allapot:"Kiváló", ev:2021, meret:"M (51 cm)", kerekmeret:"28″", suly:"kb. 9,5 kg", ar:680000,
+    kategoria:"Gravel · Karbon", szegmens:"gravel", allapot:"Kiváló", ev:2021, meret:"M (51 cm)", kerekmeret:"28″", suly:"kb. 9,5 kg", ar:680000, akcio:true,
     vaz:"BallisTec karbon, Kingpin ütéscsillapító rendszerrel · kb. 9,5 kg", villa:"BallisTec karbon, 12 mm átütőtengely, csomagrögzítő pontokkal",
     hajtas:"Shimano GRX 2×11", fek:"Shimano GRX BR-RX400 hidraulikus, 160/160",
     kerek:"28″ Shimano RS · Michelin Power Gravel 35",
