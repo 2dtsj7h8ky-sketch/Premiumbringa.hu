@@ -51,6 +51,19 @@ const AKCIO = {
 };
 
 const KESZLET = [
+  { id:"cannondale-topstone-carbon-5", mappa:"CannondaleTopstone5", kepDb:12, marka:"Cannondale", model:"Cannondale Topstone Carbon 5", magassag:[170,185], felveve:"2026-12-16",
+    kategoria:"Gravel · Karbon", szegmens:"gravel", allapot:"Kiváló", ev:2021, meret:"M (51 cm)", kerekmeret:"28″", suly:"kb. 9,5 kg", ar:680000,
+    vaz:"BallisTec karbon, Kingpin ütéscsillapító rendszerrel · kb. 9,5 kg", villa:"BallisTec karbon, 12 mm átütőtengely, csomagrögzítő pontokkal",
+    hajtas:"Shimano GRX 2×11", fek:"Shimano GRX BR-RX400 hidraulikus, 160/160",
+    kerek:"28″ Shimano RS · Michelin Power Gravel 35",
+    spec:"28″ karbon gravel, Kingpin ütéscsillapítással · Shimano GRX 2×11 · hidraulikus GRX tárcsafék, kb. 9,5 kg.",
+    leiras:"Ez a gravel olyat ad, amit csak a Cannondale-től kapsz meg: a saját fejlesztésű Kingpin rendszert. Rugóstag nélkül, a váz hátsó részének finom mozgásával tompítja a földút rázását, így a hosszú körök is kényelmesek maradnak, és frissebben szállsz le róla. A Carbon 5 ráadásul ugyanarra a karbon vázra épül, mint a sorozat drágább változatai. Neked szól, ha lelkes hobbibringásként hosszú, vegyes burkolatú körökre indulsz, és a földúton is nyeregben maradnál. A kéttányéros, 22 fokozatú Shimano GRX hajtással aszfalton is megtalálod a tempódat, a 30 fogas kis tányér a meredek murvás emelkedőn segít, rázós szakaszon pedig a kuplungos hátsó váltó csendben tartja a láncot. A vázba 40 mm-es gumi is belefér, a felsőcsőre és a villára táska kerülhet, így csomagos túrára is felkészítheted. A brit BikeRadar ugyanennek a váznak az Ultegrával szerelt változatát ötből 4,5 csillagra értékelte. Szép, igényes összképű példány, gyönyörű mélylila fényezéssel, enyhe esztétikai használati nyomokkal. A gyári kerékszett és kormány helyett Shimano RS kerekekkel, Michelin Power Gravel gumikkal és Levelnine kormánnyal szerelt, Lizard Skins kormányszalaggal. Azonnal menetkész állapotban kapod meg.",
+    reszletek:[
+      { cs:"Váz & villa", t:[["Váz","BallisTec karbon, 28″"],["Ütéscsillapítás","Cannondale Kingpin, rugóstag nélkül"],["Villa","BallisTec karbon, 12 mm átütőtengely, csomagrögzítő pontokkal"],["Nyeregcső","Cannondale 3, 27,2 mm"],["Gumihely","40 mm-ig"],["Felszerelhetőség","Táska a felsőcsőre és a villára"],["Súly","kb. 9,5 kg"]] },
+      { cs:"Hajtás", t:[["Hátsó váltó","Shimano GRX RD-RX812, 11 sebesség, kuplungos"],["Első váltó","Shimano GRX FD-RX810, 2 sebesség"],["Hajtómű","Cannondale 1, 46/30T"],["Kazetta","Shimano 11 sebességes, 11–34T"],["Lánc","11 sebességes"]] },
+      { cs:"Fék & kerék", t:[["Fék","Shimano GRX hidraulikus tárcsa, ST-RX600 / BR-RX400"],["Tárcsák","160 / 160 mm"],["Felni","28″ Shimano RS kerékszett"],["Gumi","Michelin Power Gravel, 35-622 (700×35C)"]] },
+      { cs:"Vezérlés & komfort", t:[["Kormány","Levelnine Gravel, Lizard Skins kormányszalaggal"],["Nyereg","Fizik Aliante"],["Kerékméret","28″"],["Fényezés","Fényes mélylila, fehér feliratokkal"]] }
+    ] },
   { id:"conway-grv-9-0", mappa:"ConwayGRV9.0", kepDb:12, marka:"Conway", model:"Conway GRV 9.0", magassag:[178,189], felveve:"2026-12-10",
     kategoria:"Gravel · Karbon", szegmens:"gravel", allapot:"Kiváló", ev:2024, meret:"L", kerekmeret:"28″", suly:"kb. 9,6 kg", ar:550000,
     vaz:"Karbon, integrált nyeregcsőbilinccsel · kb. 9,6 kg", villa:"Karbon, 12 mm átütőtengely, csomagrögzítő pontokkal",
